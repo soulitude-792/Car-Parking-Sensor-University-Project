@@ -22,6 +22,8 @@ void loop()
   digitalWrite(trigPin,LOW);
   const long duration = pulseIn(echoPin, HIGH);
   const int distance = (duration * 0.0343) /2;
+  Serial.print("Distance: ");
+  Serial.println(distance);
   if(distance > 0 && distance <= targetDistance)
   {
   digitalWrite(ledPin, HIGH);
@@ -33,5 +35,4 @@ void loop()
   digitalWrite(buzzerPin, LOW);
   }
   delay(100);
- 
 }
